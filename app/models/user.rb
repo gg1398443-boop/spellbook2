@@ -5,4 +5,7 @@ class User < ApplicationRecord
          :recoverable, :rememberable, :validatable
 
   has_many :notifications, foreign_key: "receiver_id"
+
+  has_many :friendships
+  has_many :friends, through: :friendships
 end
