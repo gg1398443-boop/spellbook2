@@ -1,0 +1,17 @@
+<div>
+    <%= user.email %>
+    <% if current_user.is_friend_with?(user) %>
+        <%= button_to "Undo Friendship", current_user.get_friendship_path(user), method: :delete %>
+    <% elsif user.has_request_from?(current_user) %>
+        <%= button_to "Undo Request", user.get_request(current_user), method: :delete %>
+    <% else %>
+        <%= simple_form_for :request, url: requests_path, method: "POST" do |f| %>
+            <%= f.simple_fields_for :notification do |notification_form| %>
+                <%= notification_form.input :receiver_id, as: :hidden, input_html: { value: current_user.id } %>
+                <%= notification_form.input :read, as: :hidden, input_html: { value: false } %>
+            <% end %>
+            <%= f.input :requestor_id, as: :hidden, input_html: { value: user.id } %>
+            <%= f.submit "Send Friendship Request" %>
+        <% end %>
+    <% end %>
+</div>

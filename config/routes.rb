@@ -1,5 +1,11 @@
 Rails.application.routes.draw do
+  resources :requests, only: %i[ create destroy ]
+  resources :friendships, only: %i[ create destroy ]
+
+  # order matters here, I do not know why.
+  # I wish to know why
   devise_for :users
+  resources :users, only: %i[ index show ]
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
@@ -11,5 +17,5 @@ Rails.application.routes.draw do
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
   # Defines the root path route ("/")
-  # root "posts#index"
+  root "users#index"
 end
