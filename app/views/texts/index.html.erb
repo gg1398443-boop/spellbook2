@@ -1,0 +1,6 @@
+<% @texts.each do |text| %>
+    <div>
+        <%= render text %>
+        <%= link_to "Have A Look", text_path(text) %>
+    </div>
+<% end %>

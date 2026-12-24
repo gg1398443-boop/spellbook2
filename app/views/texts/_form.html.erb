@@ -1,0 +1,8 @@
+<%= simple_form_for text, method: method do |f| %>
+    <%= f.simple_fields_for :post_attributes do |post_form| %>
+        <%= post_form.input :author_id, as: :hidden, input_html: { value: current_user.id } %>
+        <%= post_form.input :title %>
+    <% end %>
+    <%= f.input :content, as: :text %>
+    <%= f.submit %>
+<% end %>

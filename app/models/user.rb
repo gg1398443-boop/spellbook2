@@ -12,6 +12,9 @@ class User < ApplicationRecord
   has_many :friendships
   has_many :friends, through: :friendships
 
+  has_many :posts, foreign_key: "author_id"
+  has_many :texts, through: :posts, source: :postable, source_type: "Text"
+
   def is_friend_with?(user)
     self.friends.map { |element| element.id }.include?(user.id)
   end

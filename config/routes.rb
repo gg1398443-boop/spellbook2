@@ -1,6 +1,7 @@
 Rails.application.routes.draw do
   resources :requests, only: %i[ create destroy ]
   resources :friendships, only: %i[ create destroy ]
+  resources :texts
 
   # order matters here, I do not know why.
   # I wish to know why
