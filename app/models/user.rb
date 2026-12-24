@@ -22,7 +22,7 @@ class User < ApplicationRecord
 
   def get_friendship_path(user)
     side_a = self.get_friendship(user)
-    side_a = User.find(user.id).get_friendship(self)
+    side_b = User.find(user.id).get_friendship(self)
     if side_a
       friendship_path(side_a)
     elsif side_b
