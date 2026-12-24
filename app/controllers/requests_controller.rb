@@ -1,6 +1,8 @@
 class RequestsController < ApplicationController
   def create
     requests = Request.new(request_params)
+    p "REQUEST PARAMS:", request_params
+    p "REQUESTS OBJECT:", requests
 
     respond_to do |format|
       if requests.save
@@ -26,6 +28,6 @@ class RequestsController < ApplicationController
   private
 
   def request_params
-    params.expect(request: %i[ requestor_id notification_attributes: [ %i[ receiver_id read ]] ])
+    params.expect(request: [ :requestor_id, notification_attributes: [ :receiver_id, :read ] ])
   end
 end

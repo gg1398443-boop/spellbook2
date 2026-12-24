@@ -1,16 +1,24 @@
 <div>
     <%= user.email %>
-    <% if current_user.is_friend_with?(user) %>
+    <% if current_user.id == user.id %>
+        <%= link_to "See Account", user_path(user.id) %>
+    <% elsif current_user.is_friend_with?(user) || user.is_friend_with?(current_user) %>
         <%= button_to "Undo Friendship", current_user.get_friendship_path(user), method: :delete %>
     <% elsif user.has_request_from?(current_user) %>
         <%= button_to "Undo Request", user.get_request(current_user), method: :delete %>
+    <% elsif current_user.has_request_from?(user) %>
+        <%= simple_form_for :friendship, url: friendships_path, method: "POST" do |f| %>
+            <%= f.input :friend_id, as: :hidden, input_html: { value: user.id } %>
+        
+            <%= f.submit "Accept Request" %>
+        <% end %>
     <% else %>
         <%= simple_form_for :request, url: requests_path, method: "POST" do |f| %>
-            <%= f.simple_fields_for :notification do |notification_form| %>
-                <%= notification_form.input :receiver_id, as: :hidden, input_html: { value: current_user.id } %>
+            <%= f.simple_fields_for :notification_attributes do |notification_form| %>
+                <%= notification_form.input :receiver_id, as: :hidden, input_html: { value: user.id } %>
                 <%= notification_form.input :read, as: :hidden, input_html: { value: false } %>
             <% end %>
-            <%= f.input :requestor_id, as: :hidden, input_html: { value: user.id } %>
+            <%= f.input :requestor_id, as: :hidden, input_html: { value: current_user.id } %>
             <%= f.submit "Send Friendship Request" %>
         <% end %>
     <% end %>

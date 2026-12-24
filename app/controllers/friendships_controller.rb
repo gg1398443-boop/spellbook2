@@ -1,6 +1,8 @@
 class FriendshipsController < ApplicationController
   def create
-    friendship = Friendship.new(friendship_params)
+    p "FREIDNSHIP PARAMS", friendship_params[:friend_id]
+    friendship = current_user.friendships.build(friend_id: friendship_params[:friend_id])
+    p 
 
     respond_to do |format|
       if friendship.save
